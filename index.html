@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luruh Coffee — Kopi Harian yang Jujur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --hijau-tua: #1A4A2E;
+      --hijau-mid: #2E7D51;
+      --hijau-muda: #EAF3DE;
+      --stabilo: #ADFF5A;
+      --krem: #F5F0E8;
+      --krem-dark: #EDE7D9;
+      --coklat: #8B6914;
+      --teks: #1A1A16;
+      --teks-mid: #444440;
+      --teks-soft: #888880;
+      --putih: #FAFAF7;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+      --r: 12px;
+      --shadow: 0 4px 24px rgba(26, 74, 46, 0.10);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--krem);
+      color: var(--teks);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(245, 240, 232, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(26, 74, 46, 0.08);
+      padding: 0 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--hijau-tua);
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--teks-mid);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--hijau-tua);
+    }
+
+    .nav-order {
+      background: var(--hijau-tua);
+      color: var(--stabilo);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 20px;
+      border-radius: 99px;
+      text-decoration: none;
+      transition: all 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-order:hover {
+      background: var(--hijau-mid);
+      transform: translateY(-1px);
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-hamburger span {
+      width: 22px;
+      height: 2px;
+      background: var(--hijau-tua);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ── HERO ─────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 80px 5vw 40px;
+      gap: 48px;
+      background: var(--krem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(26, 74, 46, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--hijau-mid);
+      margin-bottom: 20px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--hijau-mid);
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 5vw, 72px);
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      color: var(--hijau-tua);
+      margin-bottom: 20px;
+    }
+
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--hijau-mid);
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--teks-mid);
+      line-height: 1.7;
+      max-width: 420px;
+      margin-bottom: 36px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--hijau-tua);
+      color: var(--stabilo);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      padding: 14px 28px;
+      border-radius: 99px;
+      text-decoration: none;
+      transition: all 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--hijau-mid);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(26, 74, 46, 0.2);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--hijau-tua);
+      border: 1.5px solid var(--hijau-tua);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 14px 28px;
+      border-radius: 99px;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .btn-ghost:hover {
+      background: var(--hijau-tua);
+      color: var(--stabilo);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .coffee-cup-svg {
+      width: 100%;
+      max-width: 420px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-16px);
+      }
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 40px;
+      left: 0;
+      background: var(--putih);
+      border-radius: var(--r);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: float 4s ease-in-out infinite 1s;
+    }
+
+    .badge-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--stabilo);
+    }
+
+    .badge-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--hijau-tua);
+    }
+
+    .badge-sub {
+      font-size: 11px;
+      color: var(--teks-soft);
+    }
+
+    .hero-badge-2 {
+      position: absolute;
+      top: 20px;
+      right: -20px;
+      background: var(--hijau-tua);
+      border-radius: var(--r);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      color: var(--stabilo);
+      font-size: 11px;
+      font-weight: 500;
+      animation: float 4s ease-in-out infinite 2s;
+    }
+
+    /* ── TICKER ──────────────────────────────────────────────── */
+    .ticker {
+      background: var(--hijau-tua);
+      color: var(--stabilo);
+      padding: 12px 0;
+      overflow: hidden;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .ticker-inner {
+      display: flex;
+      gap: 48px;
+      width: max-content;
+      animation: ticker 20s linear infinite;
+    }
+
+    .ticker-inner span {
+      white-space: nowrap;
+    }
+
+    .ticker-sep {
+      opacity: 0.4;
+    }
+
+    @keyframes ticker {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ── SECTION WRAPPER ────────────────────────────────────── */
+    section {
+      padding: 80px 5vw;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--hijau-mid);
+      margin-bottom: 16px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--hijau-mid);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.5vw, 48px);
+      color: var(--hijau-tua);
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 15px;
+      color: var(--teks-mid);
+      line-height: 1.7;
+      max-width: 520px;
+    }
+
+    /* ── MENU ────────────────────────────────────────────────── */
+    #menu {
+      background: var(--putih);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    .menu-card {
+      background: var(--krem);
+      border-radius: 20px;
+      padding: 28px 24px;
+      transition: all 0.3s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid transparent;
+    }
+
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(26, 74, 46, 0.03), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(26, 74, 46, 0.12);
+      border-color: var(--hijau-muda);
+    }
+
+    .menu-card:hover::before {
+      opacity: 1;
+    }
+
+    .menu-icon {
+      font-size: 40px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .menu-name {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--hijau-tua);
+      margin-bottom: 6px;
+    }
+
+    .menu-desc {
+      font-size: 13px;
+      color: var(--teks-soft);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .menu-price {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--hijau-mid);
+      font-family: var(--font-display);
+    }
+
+    .menu-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--stabilo);
+      color: var(--hijau-tua);
+      font-size: 10px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 99px;
+      letter-spacing: 0.05em;
+    }
+
+    .menu-sugar {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sugar-tag {
+      font-size: 10px;
+      color: var(--hijau-mid);
+      border: 1px solid var(--hijau-muda);
+      border-radius: 99px;
+      padding: 2px 8px;
+      background: var(--hijau-muda);
+    }
+
+    /* ── ABOUT / STORY ──────────────────────────────────────── */
+    #story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      background: var(--hijau-tua);
+      padding: 80px 5vw;
+    }
+
+    #story .section-label {
+      color: var(--stabilo);
+    }
+
+    #story .section-label::before {
+      background: var(--stabilo);
+    }
+
+    #story .section-title {
+      color: var(--putih);
+    }
+
+    #story .section-sub {
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .story-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .story-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(173, 255, 90, 0.15);
+      border-radius: 16px;
+      padding: 20px 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .story-card-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .story-card-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--stabilo);
+      margin-bottom: 4px;
+    }
+
+    .story-card-text {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.6;
+    }
+
+    .story-year {
+      position: absolute;
+      top: -20px;
+      right: 0;
+      font-family: var(--font-display);
+      font-size: 80px;
+      color: rgba(173, 255, 90, 0.08);
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .story-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .story-pill {
+      background: rgba(173, 255, 90, 0.1);
+      border: 1px solid rgba(173, 255, 90, 0.2);
+      color: var(--stabilo);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 99px;
+    }
+
+    /* ── EDUKASI ──────────────────────────────────────────────── */
+    #edukasi {
+      background: var(--krem);
+    }
+
+    .edukasi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .edu-card {
+      background: var(--putih);
+      border-radius: 20px;
+      padding: 32px 28px;
+      transition: all 0.3s;
+      border: 1.5px solid transparent;
+    }
+
+    .edu-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--hijau-muda);
+      box-shadow: var(--shadow);
+    }
+
+    .edu-num {
+      font-family: var(--font-display);
+      font-size: 48px;
+      color: var(--hijau-muda);
+      line-height: 1;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .edu-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--hijau-tua);
+      margin-bottom: 10px;
+    }
+
+    .edu-text {
+      font-size: 13px;
+      color: var(--teks-soft);
+      line-height: 1.7;
+    }
+
+    /* ── BAHAN ──────────────────────────────────────────────── */
+    #bahan {
+      background: var(--putih);
+    }
+
+    .bahan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .bahan-card {
+      background: var(--krem);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      transition: all 0.3s;
+      border: 1.5px solid var(--krem-dark);
+    }
+
+    .bahan-card:hover {
+      background: var(--hijau-muda);
+      border-color: var(--hijau-mid);
+      transform: translateY(-2px);
+    }
+
+    .bahan-icon {
+      font-size: 36px;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .bahan-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--hijau-tua);
+      margin-bottom: 4px;
+    }
+
+    .bahan-brand {
+      font-size: 12px;
+      color: var(--teks-soft);
+    }
+
+    .bahan-note {
+      font-size: 11px;
+      color: var(--hijau-mid);
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    /* ── ORDER ──────────────────────────────────────────────── */
+    #order {
+      background: var(--krem);
+    }
+
+    .order-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 48px;
+      margin-top: 48px;
+      align-items: start;
+    }
+
+    .order-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .order-item {
+      background: var(--putih);
+      border-radius: 20px;
+      padding: 20px 18px;
+      border: 2px solid transparent;
+      transition: all 0.25s;
+      position: relative;
+    }
+
+    .order-item.has-item {
+      border-color: var(--hijau-mid);
+      background: var(--hijau-muda);
+    }
+
+    .order-item-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .order-item-icon {
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .order-item-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--hijau-tua);
+      line-height: 1.3;
+    }
+
+    .order-item-price {
+      font-size: 13px;
+      color: var(--hijau-mid);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .sugar-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sugar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--krem);
+      border-radius: 10px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--krem-dark);
+      transition: all 0.2s;
+    }
+
+    .sugar-row.active {
+      background: var(--putih);
+      border-color: var(--hijau-mid);
+    }
+
+    .sugar-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--teks-mid);
+    }
+
+    .sugar-emoji {
+      font-size: 14px;
+    }
+
+    .sugar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid var(--hijau-tua);
+      background: transparent;
+      color: var(--hijau-tua);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s;
+      line-height: 1;
+      padding: 0;
+    }
+
+    .qty-btn:hover {
+      background: var(--hijau-tua);
+      color: var(--stabilo);
+    }
+
+    .qty-btn:active {
+      transform: scale(0.9);
+    }
+
+    .qty-num {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--hijau-tua);
+      min-width: 22px;
+      text-align: center;
+    }
+
+    .qty-num.zero {
+      color: var(--teks-soft);
+      font-weight: 400;
+    }
+
+    .item-total-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--hijau-tua);
+      color: var(--stabilo);
+      font-size: 11px;
+      font-weight: 700;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.2s;
+    }
+
+    .order-item.has-item .item-total-badge {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Order Summary */
+    .order-summary {
+      background: var(--putih);
+      border-radius: 24px;
+      padding: 28px;
+      position: sticky;
+      top: 80px;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--hijau-tua);
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid var(--krem-dark);
+    }
+
+    .summary-items {
+      min-height: 80px;
+      margin-bottom: 20px;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--krem-dark);
+      font-size: 13px;
+      gap: 8px;
+    }
+
+    .summary-item:last-child {
+      border-bottom: none;
+    }
+
+    .summary-item-name {
+      color: var(--teks);
+      line-height: 1.4;
+    }
+
+    .summary-item-sub {
+      font-size: 11px;
+      color: var(--teks-soft);
+    }
+
+    .summary-item-price {
+      color: var(--hijau-mid);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .summary-empty {
+      text-align: center;
+      padding: 24px;
+      color: var(--teks-soft);
+      font-size: 13px;
+      font-style: italic;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--hijau-tua);
+      padding-top: 16px;
+      border-top: 2px solid var(--hijau-muda);
+      margin-bottom: 20px;
+    }
+
+    /* Form fields */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--teks-mid);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      border: 1.5px solid var(--krem-dark);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--teks);
+      background: var(--krem);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--hijau-mid);
+      background: var(--putih);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    .delivery-toggle {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .delivery-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--krem-dark);
+      background: var(--krem);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--teks-mid);
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .delivery-btn.active {
+      border-color: var(--hijau-mid);
+      background: var(--hijau-muda);
+      color: var(--hijau-tua);
+    }
+
+    .btn-wa {
+      width: 100%;
+      padding: 14px;
+      background: #25D366;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-wa:hover {
+      background: #1da851;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-wa:disabled {
+      background: var(--krem-dark);
+      color: var(--teks-soft);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .wa-note {
+      font-size: 11px;
+      color: var(--teks-soft);
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    /* ── KONTAK & LOKASI ──────────────────────────────────────── */
+    #kontak {
+      background: var(--hijau-tua);
+      color: var(--putih);
+    }
+
+    #kontak .section-label {
+      color: var(--stabilo);
+    }
+
+    #kontak .section-label::before {
+      background: var(--stabilo);
+    }
+
+    #kontak .section-title {
+      color: var(--putih);
+    }
+
+    .kontak-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 48px;
+    }
+
+    .kontak-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(173, 255, 90, 0.1);
+      transition: all 0.2s;
+    }
+
+    .kontak-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .kontak-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(173, 255, 90, 0.1);
+      border: 1px solid rgba(173, 255, 90, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .kontak-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(173, 255, 90, 0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .kontak-val {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.5;
+    }
+
+    .jam-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    .jam-table td {
+      padding: 5px 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .jam-table td:last-child {
+      text-align: right;
+      color: var(--stabilo);
+    }
+
+    .jam-table tr.today td {
+      color: var(--putih);
+      font-weight: 500;
+    }
+
+    /* ── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: #0D2B1A;
+      color: rgba(255, 255, 255, 0.5);
+      padding: 32px 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: var(--stabilo);
+      text-decoration: none;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+    }
+
+    .footer-tagline {
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    /* ── SCROLL REVEAL ────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── MOBILE ─────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav {
+        padding: 0 4vw;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: var(--krem);
+        padding: 16px 4vw 24px;
+        border-bottom: 1px solid var(--krem-dark);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-hamburger {
+        display: flex;
+      }
+
+      .nav-order {
+        display: none;
+      }
+
+      #hero {
+        grid-template-columns: 1fr;
+        padding: 100px 4vw 48px;
+        text-align: center;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+
+      #story {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .order-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .order-summary {
+        position: static;
+      }
+
+      .kontak-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">luruh</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#story">Tentang</a></li>
+      <li><a href="#edukasi">Edukasi</a></li>
+      <li><a href="#bahan">Bahan</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <a href="#order" class="nav-order">Pesan Sekarang</a>
+    <div class="nav-hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-text reveal">
+      <div class="hero-eyebrow">Karanganyar, Jawa Tengah</div>
+      <h1 class="hero-h1">Kopi harian<br>yang <em>jujur</em></h1>
+      <p class="hero-sub">Bahan terpilih, harga masuk akal, dari orang yang peduli. Tanpa ribet, tanpa mahal — Luruh
+        hadir buat kamu setiap hari.</p>
+      <div class="hero-btns">
+        <a href="#order" class="btn-primary">☕ Pesan Sekarang</a>
+        <a href="#story" class="btn-ghost">Kenali Kami</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <svg class="coffee-cup-svg" viewBox="0 0 400 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Cup body -->
+        <path d="M90 120 L120 380 Q122 395 140 396 L260 396 Q278 395 280 380 L310 120 Z" fill="#F5F0E8" stroke="#1A4A2E"
+          stroke-width="3" />
+        <!-- Ice cubes -->
+        <rect x="150" y="180" width="44" height="44" rx="8" fill="rgba(200,230,240,0.6)" stroke="rgba(26,74,46,0.2)"
+          stroke-width="1.5" transform="rotate(-12 172 202)" />
+        <rect x="210" y="200" width="38" height="38" rx="7" fill="rgba(200,230,240,0.5)" stroke="rgba(26,74,46,0.2)"
+          stroke-width="1.5" transform="rotate(8 229 219)" />
+        <rect x="165" y="240" width="50" height="40" rx="8" fill="rgba(200,230,240,0.55)" stroke="rgba(26,74,46,0.2)"
+          stroke-width="1.5" transform="rotate(-5 190 260)" />
+        <!-- Coffee liquid -->
+        <path d="M130 290 Q200 275 270 290 L262 380 Q260 392 245 393 L155 393 Q140 392 138 380 Z" fill="#8B6914"
+          opacity="0.85" />
+        <!-- Milk swirl -->
+        <path d="M145 310 Q175 295 205 310 Q235 325 265 310" stroke="#F5F0E8" stroke-width="2.5" fill="none"
+          stroke-linecap="round" opacity="0.7" />
+        <path d="M155 330 Q185 318 215 330 Q245 342 255 330" stroke="#F5F0E8" stroke-width="2" fill="none"
+          stroke-linecap="round" opacity="0.5" />
+        <!-- Lid -->
+        <path d="M82 108 Q200 90 318 108 L310 128 Q200 112 90 128 Z" fill="#2E7D51" />
+        <path d="M100 108 L100 82 L140 82 L140 108" fill="#1A4A2E" rx="4" />
+        <rect x="96" y="64" width="48" height="20" rx="10" fill="#1A4A2E" />
+        <!-- Straw -->
+        <rect x="218" y="30" width="8" height="100" rx="4" fill="#ADFF5A" />
+        <!-- Brand on cup -->
+        <text x="200" y="230" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#1A4A2E"
+          opacity="0.6" letter-spacing="-0.5">luruh</text>
+        <!-- Condensation drops -->
+        <circle cx="135" cy="200" r="3" fill="rgba(200,230,240,0.5)" />
+        <circle cx="275" cy="220" r="2.5" fill="rgba(200,230,240,0.4)" />
+        <circle cx="140" cy="250" r="2" fill="rgba(200,230,240,0.35)" />
+        <circle cx="268" cy="265" r="3" fill="rgba(200,230,240,0.4)" />
+        <!-- Decorative circle bg -->
+        <circle cx="200" cy="220" r="160" fill="rgba(26,74,46,0.04)" stroke="rgba(26,74,46,0.06)" stroke-width="1" />
+      </svg>
+      <div class="hero-badge">
+        <div>
+          <div class="badge-dot"></div>
+        </div>
+        <div>
+          <div class="badge-label">BEP Terbukti</div>
+          <div class="badge-sub">Margin 72% per cup</div>
+        </div>
+      </div>
+      <div class="hero-badge-2">
+        ☕ Antar gratis min. 5 cup
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner" id="tickerInner">
+      <span>Kopi Harian yang Jujur</span><span class="ticker-sep">✦</span>
+      <span>Badaru Roastery Coffee</span><span class="ticker-sep">✦</span>
+      <span>Susu Greenfield</span><span class="ticker-sep">✦</span>
+      <span>3 Level Manis</span><span class="ticker-sep">✦</span>
+      <span>Antar Gratis Min. 5 Cup</span><span class="ticker-sep">✦</span>
+      <span>GoFood & ShopeeFood</span><span class="ticker-sep">✦</span>
+      <span>Jumat Berkah</span><span class="ticker-sep">✦</span>
+      <span>Karanganyar · Solo</span><span class="ticker-sep">✦</span>
+      <span>Kopi Harian yang Jujur</span><span class="ticker-sep">✦</span>
+      <span>Badaru Roastery Coffee</span><span class="ticker-sep">✦</span>
+      <span>Susu Greenfield</span><span class="ticker-sep">✦</span>
+      <span>3 Level Manis</span><span class="ticker-sep">✦</span>
+      <span>Antar Gratis Min. 5 Cup</span><span class="ticker-sep">✦</span>
+      <span>GoFood & ShopeeFood</span><span class="ticker-sep">✦</span>
+      <span>Jumat Berkah</span><span class="ticker-sep">✦</span>
+      <span>Karanganyar · Solo</span><span class="ticker-sep">✦</span>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="reveal">
+      <div class="section-label">Menu Kami</div>
+      <h2 class="section-title">5 menu, semuanya<br>kami jamin</h2>
+      <p class="section-sub">Cukup 5 — karena lebih baik sempurna di sedikit daripada biasa di banyak. Setiap cup dibuat
+        konsisten dengan bahan yang sama.</p>
+    </div>
+    <div class="menu-grid reveal">
+      <div class="menu-card">
+        <div class="menu-badge">Best Seller</div>
+        <span class="menu-icon">🧊</span>
+        <div class="menu-name">Es Kopi Susu</div>
+        <div class="menu-desc">Kopi Badaru + Susu Greenfield + Fiber Cream. Rasa yang selalu konsisten di setiap
+          tegukan.</div>
+        <div class="menu-sugar">
+          <span class="sugar-tag">Full</span>
+          <span class="sugar-tag">Less</span>
+          <span class="sugar-tag">No Sugar</span>
+        </div>
+        <div class="menu-price">Rp 10.000</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-badge">Favorit Lokal</div>
+        <span class="menu-icon">🍯</span>
+        <div class="menu-name">Es Kopi Aren</div>
+        <div class="menu-desc">Kopi Badaru + Sirup Gula Aren asli. Manis karamel alami yang beda dari yang lain.</div>
+        <div class="menu-sugar">
+          <span class="sugar-tag">Full</span>
+          <span class="sugar-tag">Less</span>
+          <span class="sugar-tag">No Sugar</span>
+        </div>
+        <div class="menu-price">Rp 12.000</div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-icon">☕</span>
+        <div class="menu-name">Kopi Hitam Es</div>
+        <div class="menu-desc">Kopi Badaru murni tanpa campuran. Untuk kamu yang suka kejujuran di setiap tegukan.</div>
+        <div class="menu-sugar">
+          <span class="sugar-tag">Full</span>
+          <span class="sugar-tag">Less</span>
+          <span class="sugar-tag">No Sugar</span>
+        </div>
+        <div class="menu-price">Rp 8.000</div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-icon">🥛</span>
+        <div class="menu-name">Es Kopi Creamer</div>
+        <div class="menu-desc">Kopi Badaru + Fiber Cream. Pilihan harian yang smooth dan terjangkau.</div>
+        <div class="menu-sugar">
+          <span class="sugar-tag">Full</span>
+          <span class="sugar-tag">Less</span>
+          <span class="sugar-tag">No Sugar</span>
+        </div>
+        <div class="menu-price">Rp 8.000</div>
+      </div>
+      <div class="menu-card">
+        <span class="menu-icon">🍫</span>
+        <div class="menu-name">Es Coklat Susu</div>
+        <div class="menu-desc">Untuk yang tidak suka kopi tapi mau yang enak. Coklat premium + Susu Greenfield segar.
+        </div>
+        <div class="menu-sugar">
+          <span class="sugar-tag">Full</span>
+          <span class="sugar-tag">Less</span>
+          <span class="sugar-tag">No Sugar</span>
+        </div>
+        <div class="menu-price">Rp 10.000</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story">
+    <div class="reveal">
+      <div class="section-label">Tentang Luruh</div>
+      <h2 class="section-title">Luruh — dari kata<br>yang punya makna</h2>
+      <p class="section-sub">Luruh artinya jatuh perlahan, melebur, luluh. Kami percaya kopi yang baik tidak harus
+        mahal. Dibuat jujur, disajikan dengan sepenuh hati, diantar langsung ke kamu.</p>
+      <div class="story-pills">
+        <span class="story-pill">Didirikan 2025</span>
+        <span class="story-pill">Karanganyar, Jateng</span>
+        <span class="story-pill">UMKM Lokal</span>
+        <span class="story-pill">By Mahasiswa</span>
+      </div>
+    </div>
+    <div class="story-visual reveal">
+      <div class="story-year">2025</div>
+      <div class="story-card">
+        <div class="story-card-icon">🌱</div>
+        <div class="story-card-title">Mengapa Luruh?</div>
+        <div class="story-card-text">Nama yang punya kedalaman. Seperti kopi yang luruh perlahan ke dalam susu — tenang,
+          natural, genuine. Begitu juga cara kami menjalankan bisnis ini.</div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-icon">🏡</div>
+        <div class="story-card-title">Dari Rumah, untuk Kamu</div>
+        <div class="story-card-text">Mulai dari rumah bukan keterbatasan — ini pilihan. Supaya overhead rendah, harga
+          terjangkau, dan kamu tidak perlu bayar mahal untuk kopi yang enak.</div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-icon">💚</div>
+        <div class="story-card-title">Jumat Berkah</div>
+        <div class="story-card-text">Setiap Jumat, sebagian rezeki kami bagikan ke sekitar. Bukan sekadar promo — ini
+          karakter kami. Terima kasih sudah jadi bagian dari Luruh.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUKASI -->
+  <section id="edukasi">
+    <div class="reveal">
+      <div class="section-label">Edukasi Kopi</div>
+      <h2 class="section-title">Yang perlu kamu<br>tahu tentang kopi</h2>
+      <p class="section-sub">Bukan untuk jadi ahli — tapi supaya setiap tegukan lebih bermakna.</p>
+    </div>
+    <div class="edukasi-grid reveal">
+      <div class="edu-card">
+        <span class="edu-num">01</span>
+        <div class="edu-title">Kenapa Kopi Tanpa Gula Tetap Bisa Enak?</div>
+        <div class="edu-text">Kopi yang baik punya rasa natural — fruity, nutty, atau chocolatey — tanpa perlu gula.
+          Kunci ada di kualitas biji dan cara seduh. Kopi Badaru yang kami pakai sudah melewati seleksi ketat supaya
+          no-sugar tetap nikmat.</div>
+      </div>
+      <div class="edu-card">
+        <span class="edu-num">02</span>
+        <div class="edu-title">Apa Bedanya Kopi Bubuk dan Manual Brew?</div>
+        <div class="edu-text">Manual brew pakai biji segar yang digiling dan diseduh dengan alat khusus — menghasilkan
+          rasa kompleks. Kopi bubuk tanpa ampas lebih praktis dan konsisten. Luruh pilih yang kedua karena konsistensi
+          rasa itu kepercayaan, bukan kompromi.</div>
+      </div>
+      <div class="edu-card">
+        <span class="edu-num">03</span>
+        <div class="edu-title">Mengapa Kami Pilih Susu Greenfield?</div>
+        <div class="edu-text">Susu segar berkualitas menentukan tekstur dan rasa kopi susu secara signifikan. Greenfield
+          punya kadar lemak yang tepat — menghasilkan mouthfeel creamy tanpa rasa langu. Ini bukan pilihan random.</div>
+      </div>
+      <div class="edu-card">
+        <span class="edu-num">04</span>
+        <div class="edu-title">3 Level Manis — Mana yang Cocok?</div>
+        <div class="edu-text"><strong>Full</strong> — rasa manis standar, cocok untuk yang suka kopi manis tradisional.
+          <strong>Less</strong> — setengah gula, rasa kopi lebih keluar. <strong>No Sugar</strong> — untuk yang sedang
+          diet atau ingin rasa kopi natural. Semua tetap enak, dijamin.</div>
+      </div>
+      <div class="edu-card">
+        <span class="edu-num">05</span>
+        <div class="edu-title">Tentang Gula Aren vs Gula Pasir</div>
+        <div class="edu-text">Gula aren punya indeks glikemik lebih rendah dari gula pasir — lebih bersahabat untuk yang
+          jaga gula darah. Selain itu, rasa karamelnya memberikan dimensi rasa yang tidak bisa didapat dari gula putih
+          biasa.</div>
+      </div>
+      <div class="edu-card">
+        <span class="edu-num">06</span>
+        <div class="edu-title">Fiber Cream — Apa Itu?</div>
+        <div class="edu-text">Fiber Cream adalah creamer dengan kandungan serat yang lebih baik dari creamer biasa.
+          Teksturnya smooth, rasa lebih clean, dan tidak meninggalkan aftertaste kimia. Ini yang bikin Es Kopi Creamer
+          Luruh terasa berbeda.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAHAN -->
+  <section id="bahan">
+    <div class="reveal">
+      <div class="section-label">Transparansi Bahan</div>
+      <h2 class="section-title">Bahan yang kami pilih<br>dengan sengaja</h2>
+      <p class="section-sub">Bukan asal murah, bukan asal ada. Setiap bahan dipilih karena alasan yang bisa kami
+        pertanggungjawabkan ke kamu.</p>
+    </div>
+    <div class="bahan-grid reveal">
+      <div class="bahan-card">
+        <span class="bahan-icon">☕</span>
+        <div class="bahan-name">Kopi Arabika</div>
+        <div class="bahan-brand">Badaru Roastery</div>
+        <div class="bahan-note">Roastery lokal pilihan</div>
+      </div>
+      <div class="bahan-card">
+        <span class="bahan-icon">🥛</span>
+        <div class="bahan-name">Susu Segar</div>
+        <div class="bahan-brand">Greenfield</div>
+        <div class="bahan-note">Tekstur creamy premium</div>
+      </div>
+      <div class="bahan-card">
+        <span class="bahan-icon">🧴</span>
+        <div class="bahan-name">Creamer</div>
+        <div class="bahan-brand">Fiber Cream</div>
+        <div class="bahan-note">Lebih sehat, lebih smooth</div>
+      </div>
+      <div class="bahan-card">
+        <span class="bahan-icon">🍯</span>
+        <div class="bahan-name">Sirup Gula Aren</div>
+        <div class="bahan-brand">Aren asli</div>
+        <div class="bahan-note">GI lebih rendah</div>
+      </div>
+      <div class="bahan-card">
+        <span class="bahan-icon">🍚</span>
+        <div class="bahan-name">Gula Pasir</div>
+        <div class="bahan-brand">Asli, tanpa pemanis buatan</div>
+        <div class="bahan-note">No artificial sweetener</div>
+      </div>
+      <div class="bahan-card">
+        <span class="bahan-icon">🧊</span>
+        <div class="bahan-name">Es Batu</div>
+        <div class="bahan-brand">Segar harian</div>
+        <div class="bahan-note">Tidak merusak rasa</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section id="order">
+    <div class="reveal">
+      <div class="section-label">Pesan Sekarang</div>
+      <h2 class="section-title">Pilih menu,<br>langsung pesan</h2>
+      <p class="section-sub">Pilih menu lalu atur jumlah per level gula — bisa mix Full, Less, dan No Sugar dalam satu
+        order. Min. 5 cup = antar gratis.</p>
+    </div>
+    <div class="order-wrapper reveal">
+      <div>
+        <div
+          style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+          <div style="font-size:13px;font-weight:500;color:var(--teks-mid)">Klik <strong>+</strong> di tiap level gula
+            yang kamu mau :</div>
+          <div style="display:flex;gap:12px;font-size:12px;color:var(--teks-soft);flex-wrap:wrap">
+            <span>🍬 Full = manis penuh</span>
+            <span>🔅 Less = setengah manis</span>
+            <span>🚫 No Sugar = tanpa gula</span>
+          </div>
+        </div>
+        <div class="order-menu-grid" id="orderGrid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+      <div class="order-summary" id="orderSummary">
+        <div class="summary-title">Ringkasan Order</div>
+        <div class="summary-items" id="summaryItems">
+          <div class="summary-empty" id="emptyMsg">Belum ada menu dipilih</div>
+        </div>
+        <div style="font-size:12px;color:var(--teks-soft);margin-bottom:8px" id="cupCount">0 cup</div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span id="totalPrice">Rp 0</span>
+        </div>
+        <div class="delivery-toggle">
+          <button class="delivery-btn active" id="btnWA" onclick="setDelivery('wa')">🛵 Delivery WA</button>
+          <button class="delivery-btn" id="btnPickup" onclick="setDelivery('pickup')">🏠 Ambil Sendiri</button>
+        </div>
+        <div id="deliveryFields">
+          <div class="form-group">
+            <label class="form-label">Nama Pemesan *</label>
+            <input type="text" class="form-input" id="nama" placeholder="Contoh: Budi Santoso">
+          </div>
+          <div class="form-group" id="alamatGroup">
+            <label class="form-label">Alamat Lengkap *</label>
+            <textarea class="form-textarea" id="alamat" placeholder="RT/RW, nama jalan, patokan..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Catatan Tambahan</label>
+            <input type="text" class="form-input" id="catatan" placeholder="Misal: titip di depan pintu">
+          </div>
+        </div>
+        <button class="btn-wa" id="btnOrder" onclick="sendToWA()" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+          Kirim Order ke WhatsApp
+        </button>
+        <div class="wa-note">Pesanan akan langsung masuk ke WhatsApp kami dan diproses segera</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak">
+    <div class="reveal">
+      <div class="section-label">Kontak & Lokasi</div>
+      <h2 class="section-title">Temukan kami</h2>
+    </div>
+    <div class="kontak-grid reveal">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="kontak-item">
+          <div class="kontak-icon">📍</div>
+          <div>
+            <div class="kontak-label">Alamat</div>
+            <div class="kontak-val">Karanganyar, Jawa Tengah<br><span style="font-size:12px;opacity:0.6">Area layanan
+                delivery: Karanganyar & Solo</span></div>
+          </div>
+        </div>
+        <div class="kontak-item">
+          <div class="kontak-icon">💬</div>
+          <div>
+            <div class="kontak-label">WhatsApp Order</div>
+            <div class="kontak-val">+62 8xx-xxxx-xxxx<br><span style="font-size:12px;opacity:0.6">Resp. < 15 menit jam
+                  operasional</span>
+            </div>
+          </div>
+        </div>
+        <div class="kontak-item">
+          <div class="kontak-icon">📸</div>
+          <div>
+            <div class="kontak-label">Instagram & TikTok</div>
+            <div class="kontak-val">@luruhcoffee<br><span style="font-size:12px;opacity:0.6">Konten harian, promo, Jumat
+                Berkah</span></div>
+          </div>
+        </div>
+        <div class="kontak-item">
+          <div class="kontak-icon">🛵</div>
+          <div>
+            <div class="kontak-label">Platform Ojol</div>
+            <div class="kontak-val">GoFood & ShopeeFood<br><span style="font-size:12px;opacity:0.6">Cari "Luruh Coffee"
+                di aplikasimu</span></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="kontak-item" style="flex-direction:column;align-items:stretch">
+          <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px">
+            <div class="kontak-icon">⏰</div>
+            <div>
+              <div class="kontak-label">Jam Operasional</div>
+              <div class="kontak-val">Buka setiap hari</div>
+            </div>
+          </div>
+          <table class="jam-table">
+            <tr>
+              <td>Senin – Kamis</td>
+              <td>06.30 – 20.00</td>
+            </tr>
+            <tr>
+              <td style="font-size:11px;color:rgba(255,255,255,0.4);padding-left:8px">siang tutup 14.00–16.00</td>
+              <td></td>
+            </tr>
+            <tr class="today">
+              <td>Jumat</td>
+              <td>06.30 – 20.00</td>
+            </tr>
+            <tr>
+              <td>Sabtu</td>
+              <td>07.00 – 20.00</td>
+            </tr>
+            <tr>
+              <td>Minggu</td>
+              <td>08.00 – 17.00</td>
+            </tr>
+          </table>
+          <div
+            style="margin-top:16px;padding:12px;background:rgba(173,255,90,0.08);border-radius:10px;border:1px solid rgba(173,255,90,0.15);font-size:12px;color:rgba(173,255,90,0.8)">
+            🎁 Setiap Jumat ada <strong>Jumat Berkah</strong> — pantau Instagram & TikTok kami untuk info programnya
+          </div>
+        </div>
+        <div class="kontak-item" style="margin-top:16px">
+          <div class="kontak-icon">🎪</div>
+          <div>
+            <div class="kontak-label">Catering & Event</div>
+            <div class="kontak-val">Paket 20 / 50 / 100 cup<br><span style="font-size:12px;opacity:0.6">Cocok untuk
+                arisan, rapat, gathering</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#hero" class="footer-logo">luruh</a>
+    <div class="footer-copy">© 2025 Luruh Coffee · Karanganyar, Jawa Tengah</div>
+    <div class="footer-tagline">kopi harian yang jujur</div>
+  </footer>
+
+  <script>
+    // ── NOMOR WA ─────────────────────────────────────────────────
+    const WA_NUMBER = "6281234567890"; // ganti dengan nomor WA asli
+
+    // ── DATA MENU ────────────────────────────────────────────────
+    const menus = [
+      { id: 1, icon: "🧊", name: "Es Kopi Susu", price: 10000, badge: "Best Seller" },
+      { id: 2, icon: "🍯", name: "Es Kopi Aren", price: 12000, badge: "Favorit" },
+      { id: 3, icon: "☕", name: "Kopi Hitam Es", price: 8000, badge: "" },
+      { id: 4, icon: "🥛", name: "Es Kopi Creamer", price: 8000, badge: "" },
+      { id: 5, icon: "🍫", name: "Es Coklat Susu", price: 10000, badge: "Non-Kopi" },
+    ];
+
+    // Level gula
+    const sugarLevels = [
+      { key: "full", label: "Full Sugar", emoji: "🍬" },
+      { key: "less", label: "Less Sugar", emoji: "🔅" },
+      { key: "nosugar", label: "No Sugar", emoji: "🚫" },
+    ];
+
+    // ── STATE ─────────────────────────────────────────────────────
+    // cart = { "menuId_sugarKey": { menuId, sugar, qty } }
+    let cart = {};
+    let deliveryType = 'wa';
+
+    function cartKey(menuId, sugarKey) { return `${menuId}_${sugarKey}`; }
+
+    // ── RENDER GRID ───────────────────────────────────────────────
+    function renderGrid() {
+      const grid = document.getElementById('orderGrid');
+      grid.innerHTML = menus.map(m => {
+        const totalQty = sugarLevels.reduce((s, sl) => {
+          const k = cartKey(m.id, sl.key);
+          return s + (cart[k] ? cart[k].qty : 0);
+        }, 0);
+        const hasItem = totalQty > 0;
+
+        const sugarRowsHTML = sugarLevels.map(sl => {
+          const k = cartKey(m.id, sl.key);
+          const qty = cart[k] ? cart[k].qty : 0;
+          return `
+      <div class="sugar-row ${qty > 0 ? 'active' : ''}" id="row-${k}">
+        <div class="sugar-label">
+          <span class="sugar-emoji">${sl.emoji}</span>
+          <span>${sl.label}</span>
+        </div>
+        <div class="sugar-controls">
+          <button class="qty-btn" onclick="changeQty('${m.id}','${sl.key}',-1)" ${qty === 0 ? 'style="opacity:0.35;cursor:default"' : ''}>−</button>
+          <span class="qty-num ${qty === 0 ? 'zero' : ''}" id="qty-${k}">${qty}</span>
+          <button class="qty-btn" onclick="changeQty('${m.id}','${sl.key}',1)">+</button>
+        </div>
+      </div>`;
+        }).join('');
+
+        return `
+    <div class="order-item ${hasItem ? 'has-item' : ''}" id="oi-${m.id}">
+      <div class="item-total-badge" id="badge-${m.id}">${totalQty}</div>
+      ${m.badge ? `<div class="menu-badge" style="position:absolute;top:12px;right:12px;font-size:9px;padding:2px 7px;z-index:1">${m.badge}</div>` : ''}
+      <div class="order-item-top">
+        <span class="order-item-icon">${m.icon}</span>
+        <div>
+          <div class="order-item-name">${m.name}</div>
+          <div class="order-item-price">Rp ${m.price.toLocaleString('id-ID')} / cup</div>
+        </div>
+      </div>
+      <div class="sugar-rows">${sugarRowsHTML}</div>
+    </div>`;
+      }).join('');
+    }
+
+    function changeQty(menuId, sugarKey, delta) {
+      const k = cartKey(menuId, sugarKey);
+      if (!cart[k]) cart[k] = { menuId: parseInt(menuId), sugarKey, qty: 0 };
+      cart[k].qty = Math.max(0, cart[k].qty + delta);
+      if (cart[k].qty === 0) delete cart[k];
+
+      // Update UI tanpa re-render penuh
+      const sl = sugarLevels.find(s => s.key === sugarKey);
+      const qty = cart[k] ? cart[k].qty : 0;
+
+      const qtyEl = document.getElementById(`qty-${k}`);
+      const rowEl = document.getElementById(`row-${k}`);
+      if (qtyEl) { qtyEl.textContent = qty; qtyEl.className = `qty-num ${qty === 0 ? 'zero' : ''}`; }
+      if (rowEl) { rowEl.className = `sugar-row ${qty > 0 ? 'active' : ''}`; }
+
+      // Update total badge kartu
+      const totalQty = sugarLevels.reduce((s, sl2) => {
+        const k2 = cartKey(menuId, sl2.key);
+        return s + (cart[k2] ? cart[k2].qty : 0);
+      }, 0);
+      const cardEl = document.getElementById(`oi-${menuId}`);
+      const badgeEl = document.getElementById(`badge-${menuId}`);
+      if (cardEl) { cardEl.className = `order-item ${totalQty > 0 ? 'has-item' : ''}`; }
+      if (badgeEl) { badgeEl.textContent = totalQty; }
+
+      updateSummary();
+    }
+
+    // ── SUMMARY ───────────────────────────────────────────────────
+    function updateSummary() {
+      const itemsEl = document.getElementById('summaryItems');
+      const totalEl = document.getElementById('totalPrice');
+      const btnOrder = document.getElementById('btnOrder');
+      const cupCountEl = document.getElementById('cupCount');
+
+      const entries = Object.values(cart).filter(v => v.qty > 0);
+
+      if (entries.length === 0) {
+        itemsEl.innerHTML = '<div class="summary-empty">Belum ada menu dipilih ☕</div>';
+        totalEl.textContent = 'Rp 0';
+        btnOrder.disabled = true;
+        if (cupCountEl) cupCountEl.textContent = '0 cup';
+        return;
+      }
+
+      // Group by menu
+      const byMenu = {};
+      entries.forEach(entry => {
+        if (!byMenu[entry.menuId]) byMenu[entry.menuId] = [];
+        byMenu[entry.menuId].push(entry);
+      });
+
+      let total = 0;
+      let totalCup = 0;
+      let summaryHTML = '';
+
+      Object.entries(byMenu).forEach(([menuId, items]) => {
+        const m = menus.find(x => x.id == menuId);
+        items.forEach(item => {
+          const sl = sugarLevels.find(s => s.key === item.sugarKey);
+          const sub = m.price * item.qty;
+          total += sub;
+          totalCup += item.qty;
+          summaryHTML += `
+      <div class="summary-item">
+        <div>
+          <div class="summary-item-name">${m.icon} ${m.name} ×${item.qty}</div>
+          <div class="summary-item-sub">${sl.emoji} ${sl.label}</div>
+        </div>
+        <div class="summary-item-price">Rp ${sub.toLocaleString('id-ID')}</div>
+      </div>`;
+        });
+      });
+
+      itemsEl.innerHTML = summaryHTML;
+      totalEl.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+      btnOrder.disabled = false;
+
+      // Update cup count & free delivery indicator
+      if (cupCountEl) {
+        const freeDelivery = totalCup >= 5 && deliveryType === 'wa';
+        cupCountEl.innerHTML = `${totalCup} cup ${freeDelivery ? '<span style="color:var(--hijau-mid);font-weight:600">· Gratis Ongkir! 🎉</span>' : totalCup < 5 && deliveryType === 'wa' ? `<span style="color:var(--teks-soft)">· ${5 - totalCup} cup lagi = gratis ongkir</span>` : ''}`;
+      }
+    }
+
+    // ── DELIVERY ──────────────────────────────────────────────────
+    function setDelivery(type) {
+      deliveryType = type;
+      document.getElementById('btnWA').classList.toggle('active', type === 'wa');
+      document.getElementById('btnPickup').classList.toggle('active', type === 'pickup');
+      document.getElementById('alamatGroup').style.display = type === 'wa' ? 'block' : 'none';
+      updateSummary();
+    }
+
+    // ── SEND TO WA ────────────────────────────────────────────────
+    function sendToWA() {
+      const nama = document.getElementById('nama').value.trim();
+      const alamat = document.getElementById('alamat').value.trim();
+      const catatan = document.getElementById('catatan').value.trim();
+
+      if (!nama) { alert('Nama pemesan wajib diisi ya!'); document.getElementById('nama').focus(); return; }
+      if (deliveryType === 'wa' && !alamat) { alert('Alamat wajib diisi untuk delivery!'); document.getElementById('alamat').focus(); return; }
+
+      const entries = Object.values(cart).filter(v => v.qty > 0);
+      if (entries.length === 0) { alert('Pilih menu dulu ya!'); return; }
+
+      // Group by menu untuk format WA yang rapi
+      const byMenu = {};
+      entries.forEach(entry => {
+        if (!byMenu[entry.menuId]) byMenu[entry.menuId] = [];
+        byMenu[entry.menuId].push(entry);
+      });
+
+      let total = 0;
+      let totalCup = 0;
+      let menuLines = '';
+
+      Object.entries(byMenu).forEach(([menuId, items]) => {
+        const m = menus.find(x => x.id == menuId);
+        items.forEach(item => {
+          const sl = sugarLevels.find(s => s.key === item.sugarKey);
+          const sub = m.price * item.qty;
+          total += sub;
+          totalCup += item.qty;
+          menuLines += `  ${sl.emoji} ${m.name} — ${sl.label} ×${item.qty} = Rp ${sub.toLocaleString('id-ID')}\n`;
+        });
+      });
+
+      const freeDelivery = totalCup >= 5 && deliveryType === 'wa';
+
+      const msg =
+        `*🛵 ORDER LURUH COFFEE*
+────────────────────────
+*Nama:* ${nama}
+${deliveryType === 'wa' ? `*Alamat:* ${alamat}` : `*Tipe:* Ambil Sendiri`}
+${catatan ? `*Catatan:* ${catatan}` : ''}
+────────────────────────
+*📋 Detail Pesanan:*
+${menuLines}────────────────────────
+*Total:* Rp ${total.toLocaleString('id-ID')}
+*Jumlah Cup:* ${totalCup} cup
+*Ongkir:* ${freeDelivery ? 'GRATIS 🎉 (min. 5 cup)' : deliveryType === 'wa' ? 'Akan dikonfirmasi' : '-'}
+────────────────────────
+Dipesan via: luruhcoffee.com
+_Terima kasih sudah order di Luruh! ☕_`;
+
+      window.open(`https://wa.me/${6285163205421}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // ── NAV ───────────────────────────────────────────────────────
+    function toggleNav() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    // ── SCROLL REVEAL ─────────────────────────────────────────────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── ACTIVE NAV ────────────────────────────────────────────────
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      let cur = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${cur}`);
+      });
+    });
+
+    // ── INIT ──────────────────────────────────────────────────────
+    renderGrid();
+    updateSummary();
+  </script>
+</body>
+
+</html>
